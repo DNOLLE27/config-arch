@@ -20,43 +20,32 @@ loadkeys <keysmap>
 setfont ter-132b
 ```
 
-### Vérification du mode de boot :
-
-Pour vérifier si nous sommes en UEFI (32 ou 64 bits) ou en MBR, il suffit d'exécuter la commande suivante :
-```
-cat /sys/firmware/efi/fw_platform_size
-```
-
-Si nous avons un retour, c'est que nous sommes bien en UEFI et on aura la précision si on est en 64 bits (64) ou en 32 bits (32).
-
-Si nous n'avons aucun retour ou "No such file or directory", alors nous sommes en BIOS/CMS.
-
-## Connection à Internet :
+### Connection à Internet :
 
 On commence par vérifier si la carte réseau est bien détectée :
 ```
 ip link
 ```
 
-Ensuite, tout dépend de comment vous voulez vous connecter à Internet :
-
-### fillaire :
-
-Il suffit de brancher le cable RJ45.
-
-### sans-fil :
-
-On commence par vérifier si la carte est bloquée :
+Puis, vérifier si la carte est bloquée :
 ```
 rfkill
 ```
 
-Si jamais elle est bloquée, il faut savoir que nous avons 2 types de blocages :
+Si jamais elle l'est, il faut savoir que nous avons 2 types de blocages :
 
 \- Matériel (hard) : 
 il faut se renseigner sur la carte.
 
 \- Logiciel (soft) : ```rfkill unblock <nom/type>```.
+
+Ensuite, tout dépend de comment vous voulez vous connecter à Internet :
+
+#### Fillaire :
+
+Il suffit de brancher le cable RJ45.
+
+#### Sans-fil :
 
 Pour se connecter à une box :
 ```
@@ -93,9 +82,35 @@ Pour sortir d'iwctl :
 exit
 ```
 
-## Mise à jour de l'horloge interne :
+### Mise à jour de l'horloge interne :
 
 Pour mettre l'horloge interne du système à jour, il suffit d'exécuter la commande suivante :
 ```
 timedatectl
 ```
+
+## Élément(s) supplémentaire(s) :
+
+### Vérification du mode de boot :
+
+Pour vérifier si nous sommes en UEFI (32 ou 64 bits) ou en MBR, il suffit d'exécuter la commande suivante :
+```
+cat /sys/firmware/efi/fw_platform_size
+```
+
+Si nous avons un retour, c'est que nous sommes bien en UEFI et on aura la précision si on est en 64 bits (64) ou en 32 bits (32).
+
+Si nous n'avons aucun retour ou "No such file or directory", alors nous sommes en BIOS/CMS.
+
+### Problème de saisie dans le terminal du support d'installation :
+
+Lors de l'utilisation du terminal, en se trompant sur une commande par exemple, il se peut que le terminal affiche un nombre à côté du nom d'utilisateur.
+
+### Solution :
+
+Vous pouvez soit utiliser la commande suivante :
+```
+stty sane
+```
+
+soit tout simplement corriger la commande avant de l'exécuter de nouveau.

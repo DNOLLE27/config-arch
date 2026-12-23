@@ -7,6 +7,10 @@ La procédure d'installation est décrite dans la [documentation officielle](htt
 ## Sommaire :
 1. [Configuration du support d'installation.](./md/configuration-support-install.md)
 2. [Partitionnement.](./md/partitionnement.md)
-3. [Installation d'Arch.](./md/install-arch.md)
-4. [Première utilisation.](./md/premiere-utilisation.md)
-5. [Troubleshooting.](./md/troubleshoot-install.md)
+3. [Installation minimal d'Arch.](./md/install-arch-minimal.md)
+4. [Premier démarrage.](./md/premier-demarrage.md)
+5. [Configuration du système (Sécurité).](./md/configuration-system.md)
+6. [Outils d'audit.](./md/outils-audit.md)
+7. [Solutions de sécurité.](./md/security-solutions.md)
+8. [Comptes utilisateurs.](./md/comptes-utilisateurs.md)
+9. [Environnement de bureau.](./md/desktop-environnement.md)

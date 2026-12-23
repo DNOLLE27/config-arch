@@ -38,8 +38,19 @@ Il faut savoir que KDE Connect peut faire énormément de requêtes, il se peut 
 sudo fail2ban-client unban <ip de votre appareil>
 ```
 
-> [!NOTE]
-> Les configurations dans [SECURITY#Fail2Ban](../../security/md/fail2ban.md) et [SECURITY#Parfeu](../../security/md/parfeu.md) ont été changées en conséquence.
+Autorisation des ports utilisés par KDE Connect via le par-feu :
+```
+sudo ufw allow from 192.168.1.0/24 to any port 1714:1764 proto tcp
+sudo ufw allow from 192.168.1.0/24 to any port 1714:1764 proto udp
+sudo ufw reload
+```
+
+Modification de la configuration de Fail2Ban (/etc/fail2ban/jail.local) :
+```
+[DEFAULT]
+...
+ignoreip = ... 192.168.1.0/24
+```
 
 ### Redémarrage du daemon de KDE Connect :
 ```

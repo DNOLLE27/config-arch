@@ -131,25 +131,3 @@ sudo systemctl disable --now <nom du service>
 sudo rm </chemin/original/vers/le/service>
 sudo systemctl daemon-reload
 ```
-
-## Vérifier les appels système d'un binaire :
-
-Dans certains cas, vous pouvez être amenés à vérifier les appels système lors de l'exécution d'un binaire.
-
-Installation de strace :
-```
-sudo pacman -S strace
-```
-
-Exemple d'utilisation :
-```
-sudo systemctl stop clamav-clamonacc
-
-sudo strace -ff \
-    -e trace=inotify_init,inotify_init1,inotify_add_watch,inotify_rm_watch \
-    -o /tmp/clamonacc-inotify \
-    /usr/sbin/clamonacc -F --fdpass \
-    --exclude-list=/etc/clamav/exclude-list.txt
-
-grep -R -nE 'inotify_(init|init1|add_watch|rm_watch)' /tmp/clamonacc-inotify*
-```

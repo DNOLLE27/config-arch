@@ -13,7 +13,7 @@ Je tenterais de les mettre à jour, mais si besoin, vous pourrez rechercher le l
 4. [Discord.](./md/discord.md)
 5. [Telegram Desktop.](./md/telegram-desktop.md)
 6. [Python/IDLE.](./md/python-idle.md)
-7. [Virtual Studio Code.](./md/visual-studio-code.md)
+7. [Visual Studio Code.](./md/visual-studio-code.md)
 8. [Postman.](./md/postman.md)
 9. [GitKraken.](./md/gitkraken.md)
 10. [MikTex TexWorks.](./md/miktex-texworks.md)
