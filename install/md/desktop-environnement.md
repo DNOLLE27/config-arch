@@ -267,7 +267,7 @@ Quelques ressources utilisées par les logiciels avec interface graphique :
     "$DBUS_SESSION_BUS_ADDRESS" \
     "$XDG_RUNTIME_DIR/xdg-dbus-proxy/<nom du fichier (socket)>" \
     --filter \
-    --log
+    --log \
     --own=<nom MPRIS>
     ```
     
